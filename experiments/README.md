@@ -67,3 +67,34 @@ This remains high-precision numerical evidence, not interval or exact
 certification. It does not cover roots outside the accepted level-one
 sets or larger levels. Both scripts use the same unchanged reference
 algebra and NumPy dependency.
+
+## Second-round reviewer diagnostics (2026-12-01)
+
+`audit_review_round2.py` answers three reviewer comments. It imports the
+unchanged reference algebra, adds logging wrappers only, and writes a new
+JSON file; it never edits `results.json` or `threshold_audit.json`.
+
+    python -m pip install -r requirements-audit.txt
+    python audit_review_round2.py --output review_round2_audit_rerun.json
+
+The recorded output is `review_round2_audit.json` (Python 3.14.3,
+NumPy 2.3.5, SciPy 1.18.1; about three minutes on the stated machine).
+
+1. Seed interval. All 75 pairings examined by the level-zero closure
+   (27, 27, 21), accepted or rejected, are reclassified against the exact
+   interval -1 < b < 0 using 80-digit decimal roots. Twelve are exactly 0
+   (binary64 -2.22e-16) and two exactly -1; the tolerance-based interval
+   rejects all fourteen, and no classification differs. Full decimal
+   reruns of the Sigma_0 closure and Sigma_1 worklist reproduce both sets.
+2. Bucket lookup. Every root and matrix identification during enumeration
+   of Sigma_n, L_n and the bounded ball is repeated by a direct residual
+   scan of all stored entries (same criterion) before insertion. No
+   eligible entry was missed in 103,154 root and 103,782 matrix lookups.
+3. Cone membership. Every cone decision for the 302 candidate extensions
+   (accepted and rejected) and the 1,200 nonidentity ball chambers is
+   rechecked by an l1-distance linear program (SciPy HiGHS). No inversion
+   or element classification changed; least-squares margins were at most
+   4.5e-9 (accepted) and at least 9.0e4 (rejected).
+
+These are high-precision or independent numerical checks for the six
+reported cases, not exact-arithmetic certificates.

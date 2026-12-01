@@ -70,6 +70,9 @@ Level-one counts include the corresponding level-zero sets.
 | `experiments/results.json` | Original recorded counts, timings, audits, environment and profiling data. |
 | `experiments/audit_thresholds.py` | Separate post-review numerical threshold diagnostic. |
 | `experiments/threshold_audit.json` | Recorded output of that separate diagnostic. |
+| `experiments/audit_review_round2.py` | Second-round reviewer diagnostics: seed-interval high-precision check, exhaustive bucket-lookup scan, and linear-programming cone recheck. |
+| `experiments/review_round2_audit.json` | Recorded output of the second-round diagnostics. |
+| `experiments/requirements-audit.txt` | NumPy and SciPy versions used by the second-round diagnostics. |
 | `notebooks/n small roots.ipynb` | English-language edition of the interactive exploratory prototype. |
 | `notebooks/n low elements.ipynb` | English-language edition of the interactive exploratory prototype. |
 | `notebooks/shi_arrangement.ipynb` | English-language edition of the zero-Shi arrangement PNG renderer with static low-element input lists. |
@@ -134,6 +137,19 @@ Choose a filename that does not already exist. This checks the three accepted
 level-one root sets (123 positive reflection candidates in total), including
 an 80-digit Decimal comparison. It does not enumerate low elements or rerun
 the timing benchmark. It supplies numerical evidence, not an exact certificate.
+
+## Second-round reviewer diagnostics
+
+```console
+python -m pip install -r experiments/requirements-audit.txt
+python experiments/audit_review_round2.py --output review_round2_audit_rerun.json
+```
+
+This rechecks, for all six reported cases, the level-zero seed interval in
+80-digit arithmetic, every bucket identification against a direct residual
+scan, and every cone decision (accepted and rejected candidates and all
+bounded-ball chambers) with a SciPy HiGHS linear program. See
+[experiments/README.md](experiments/README.md) for scope and results.
 
 ## Scope and citation
 

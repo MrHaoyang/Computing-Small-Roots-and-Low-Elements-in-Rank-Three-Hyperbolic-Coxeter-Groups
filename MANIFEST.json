@@ -23,9 +23,9 @@
       "git_blob_sha1": "09844506c84bf0ff520858f68365a713d8a02cc9"
     },
     "experiments/README.md": {
-      "bytes": 5544,
-      "sha256": "e2b1c4372695ff1466c29f5fa8adf1e555921c4c3e518dd9c9f0b49e25263c0b",
-      "git_blob_sha1": "8527b598a7fa37e5cbc3966b9809aa3be88aab87"
+      "bytes": 7262,
+      "sha256": "1503444e72e521545a69f198440b9adf3feb7e48125ee13ba1a8e5ecf3b62d5e",
+      "git_blob_sha1": "071c7671ad0f325c22b1dd9c92aefcd729e39d58"
     },
     "experiments/reference_algebra.py": {
       "bytes": 23858,
@@ -128,14 +128,29 @@
       "git_blob_sha1": "b9d20fa2b519e0b3fc61e679489d987ff5792cfa"
     },
     "README.md": {
-      "bytes": 7862,
-      "sha256": "26e139afdc10d8b1a37587a5ec6f05a52d7ef1eb01af44b64b5899cf4a0aae2a",
-      "git_blob_sha1": "abea49ee033dfe337d1ab007525b61f7a829dda5"
+      "bytes": 8811,
+      "sha256": "7a200a90169a8cfaf1d3f92cda76c51e562de991b69e8eb269b28a0f8a7ac499",
+      "git_blob_sha1": "28bb0e2900943d1ba6447556f4e7408f49959d05"
     },
     "requirements-notebooks.txt": {
       "bytes": 134,
       "sha256": "16ddd052b409b67730c6d9a269b74991b8d0eb87590101105844f81a69d43cfc",
       "git_blob_sha1": "c6e6140208dc292934050163ef330c87f4509484"
+    },
+    "experiments/audit_review_round2.py": {
+      "bytes": 21743,
+      "sha256": "f20efd85528ee50123f5ec98a8bcb91a158462fd5df5fb1de4254ac2e19a5913",
+      "git_blob_sha1": "c4f9d4fd7a9d6db8caeed52f89221464394905e4"
+    },
+    "experiments/requirements-audit.txt": {
+      "bytes": 27,
+      "sha256": "076aa9bde07633b47295c869fc04b3492e23cce68fece534127161d0e0274d89",
+      "git_blob_sha1": "962fdb8a4a6215cedad6cef1dad52ab9be2952f5"
+    },
+    "experiments/review_round2_audit.json": {
+      "bytes": 15921,
+      "sha256": "90233e5e4c32c48db1900d3c72a34a92b4d4fe9f69333bd84c74b21210417721",
+      "git_blob_sha1": "f7ff9758c191cc080668358c8d07a8b54913dd73"
     }
   },
   "language_edition": {
@@ -150,5 +165,6 @@
     "removed_comments": 13,
     "shortened_or_clarified_comments": 9,
     "notebook_code_asts_outputs_and_metadata_preserved": true
-  }
+  },
+  "updated_on": "2026-12-01"
 }
